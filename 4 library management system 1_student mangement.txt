@@ -1,0 +1,320 @@
+Step-by-Step Procedure
+========================================================
+STEP 1: Login to Salesforce
+Open Salesforce Developer Edition / Trailhead Playground.
+Login using your Salesforce credentials.
+After login, click the Gear Icon (⚙).
+Click:
+Setup
+
+This opens Salesforce Setup Home Screen.
+
+========================================================
+STEP 2: Open Object Manager
+In Setup search box type:
+Object Manager
+Open Object Manager.
+Click:
+Create → Custom Object
+
+========================================================
+STEP 3: Create Custom Object
+
+Enter the following details carefully:
+
+Field	Value
+Label	Student
+Plural Label	Students
+Object Name	Student
+Record Name	Student Name
+Data Type	Text
+
+Then:
+
+Enable all default options if asked.
+Click:
+Save
+
+Student custom object is created successfully.
+
+========================================================
+STEP 4: Verify Object Details
+
+After saving:
+
+Student Object Details page opens.
+Verify:
+Object Name
+API Name
+Record Name
+Deployment Status
+
+This confirms successful object creation.
+
+========================================================
+STEP 5: Create Custom Fields
+
+Inside Student Object:
+
+Fields & Relationships → New
+
+Create the following fields one by one.
+
+Field 1: Age
+Property	Value
+Data Type	Number
+Field Label	Age
+
+Steps:
+
+Select Number.
+Click Next.
+Enter Field Label = Age.
+Set Length if asked.
+Click Next.
+Click Save.
+Field 2: Email
+Property	Value
+Data Type	Email
+Field Label	Email
+
+Steps:
+
+Select Email.
+Click Next.
+Enter Email.
+Click Next.
+Click Save.
+Field 3: Course
+Property	Value
+Data Type	Picklist
+Field Label	Course
+
+Example Picklist Values:
+
+B.Tech
+BCA
+MCA
+MBA
+
+Steps:
+
+Select Picklist.
+Click Next.
+Enter values.
+Click Next.
+Click Save.
+Field 4: Phone
+Property	Value
+Data Type	Phone
+Field Label	Phone
+
+Steps:
+
+Select Phone.
+Click Next.
+Enter Phone.
+Click Next.
+Click Save.
+
+========================================================
+STEP 6: Create Tab for Student Object
+Go to Setup search.
+Search:
+Tabs
+Open Tabs.
+Under:
+Custom Object Tabs
+
+click:
+
+New
+Select:
+Object = Student
+Choose any Tab Style.
+Click Next.
+Keep default visibility.
+Click Save.
+
+Student tab created successfully.
+
+========================================================
+STEP 7: Create Lightning App
+Go to Setup search.
+Search:
+App Manager
+Open App Manager.
+Click:
+New Lightning App
+Enter App Details
+Field	Value
+App Name	Student Management System
+
+Then:
+
+Click Next.
+Skip logo selection if not needed.
+Click Next until Navigation Items page appears.
+
+========================================================IMP step
+STEP 8: Add Navigation Items
+From Available Items select:
+Students
+Move Students to Selected Items.
+Click Next.
+
+STEP 9: Assign User Profiles
+Select:
+System Administrator
+Move it to Selected Profiles.
+Click:
+Save & Finish
+
+Lightning App created successfully.
+
+========================================================
+STEP 10: Launch Application
+Open:
+App Launcher
+Search:
+Student Management System
+Open the app.
+
+Application launches successfully.
+
+========================================================
+STEP 11: Add Student Records
+Open Students tab.
+Click:
+New
+Record 1
+Field	Value
+Student Name	Farhan
+Age	20
+Email	farhan@gmail.com
+
+Course	B.Tech
+Phone	9876543210
+
+Click Save.
+
+Record 2
+Field	Value
+Student Name	ABC
+Age	21
+Email	abc@gmail.com
+
+Course	MCA
+Phone	9123456780
+
+Click Save.
+
+Record 3
+Field	Value
+Student Name	XYZ
+Age	22
+Email	xyz@gmail.com
+
+Course	BCA
+Phone	9988776655
+
+Click Save.
+
+Records are added successfully.
+
+========================================================
+STEP 12: Apply Validation Rules
+Age Validation Rule
+Open Student Object.
+Go to:
+Validation Rules
+Click:
+New
+Enter Details
+Field	Value
+Rule Name	Age_Validation
+Error Condition Formula	Age__c < 18
+
+Error Message:
+
+Student must be at least 18 years old
+
+Click Save.
+
+Phone Validation Rule
+Click New Validation Rule again.
+Enter Details
+Field	Value
+Rule Name	Phone_Validation
+
+Error Condition Formula:
+
+LEN(Phone) <> 10
+
+Error Message:
+
+Phone number must be exactly 10 digits
+
+Click Save.
+
+Validation Rules created successfully.
+
+STEP 13: Test Validation Rules
+
+Try entering:
+
+Field	Wrong Value
+Age	17
+Phone	01234567890
+
+Expected Errors:
+
+Student must be at least 18 years old
+Phone number must be exactly 10 digits
+
+This confirms validation rules are working properly.
+
+========================================================
+STEP 14: Create Report
+Open App Launcher.
+Open:
+Reports
+Click:
+New Report
+Select:
+Students
+Click Continue.
+
+========================================================
+STEP 15: Add Chart to Report
+Add required fields:
+Student Name
+Course
+Age
+Group records by Course.
+Click:
+Add Chart
+Select chart type:
+Pie Chart / Donut Chart
+Click Save & Run.
+
+Report and chart generated successfully.
+
+CRUD Operations
+CREATE
+
+Added new student records.
+
+READ
+
+Viewed saved student records.
+
+UPDATE
+
+Edited student details using Edit button.
+
+DELETE
+
+Deleted records using Delete option.
+
+CRUD operations performed successfully.

@@ -1,0 +1,236 @@
+Step-by-Step Procedure
+========================================================
+Step 1: Create Trailhead Playground
+
+Open Salesforce Trailhead website.
+Login using Salesforce account.
+Go to:
+Profile → Hands-On Orgs → Create Playground
+Wait for Playground creation.
+Click Launch.
+
+========================================================
+Step 2: Open Salesforce Setup
+Inside Playground click the Gear Icon (⚙).
+Select:
+Setup
+
+This opens Salesforce Administration Panel.
+
+OBJECT CREATION
+========================================================
+Step 3: Open Object Manager
+In Setup search for:
+Object Manager
+Open Object Manager.
+Click:
+Create → Custom Object
+
+========================================================
+Step 4: Create Custom Object
+
+Enter the following details carefully:
+
+Field	Value
+Label	Book
+Plural Label	Books
+Object Name	Book
+Record Name	Book Name
+Data Type	Text
+
+Then click:
+
+Save
+
+This creates the custom object.
+
+CUSTOM FIELDS CREATION
+========================================================
+Step 5: Create Custom Fields
+
+Inside Book Object:
+
+Fields & Relationships → New
+
+Create the following fields one by one:
+
+Field Name	Data Type
+Author Name	Text
+Publisher	Text
+Price	Currency
+Length	Number
+Available Copies	Number
+
+For every field:
+
+Select datatype.
+Click Next.
+Enter field label.
+Click Next.
+Click Save.
+
+CUSTOM TAB CREATION
+========================================================
+Step 6: Create Custom Tab
+
+Go to:
+
+Setup → Tabs
+
+Under:
+
+Custom Object Tabs → New
+
+Steps:
+
+Select Object = Book
+Choose Tab Style
+Click Next
+Keep defaults
+Click Save
+
+This makes the Books object visible in the app menu.
+
+LIGHTNING APP CREATION
+========================================================
+Step 7: Create Lightning Application
+
+Go to:
+
+Setup → App Manager
+
+Then:
+
+Click:
+New Lightning App
+Enter:
+Field	Value
+App Name	Library Management App
+Click Next until Navigation Items page appears.
+
+========================================================
+Step 8: Add Navigation Items
+
+From Available Items select:
+
+Books
+
+Move it to Selected Items.
+
+Click:
+
+Next
+
+========================================================
+Step 9: Assign User Profiles
+
+Select:
+
+System Administrator
+
+Move it to Selected Profiles.
+
+Click:
+
+Save & Finish
+
+LAUNCH APPLICATION
+========================================================
+Step 10: Launch App
+
+Open:
+
+App Launcher
+
+Search:
+
+Library Management App
+
+Open the application successfully.
+
+CRUD OPERATIONS
+
+CREATE Operation
+========================================================
+Step 11: Create Book Records
+
+Inside Books object click:
+
+New
+Record 1
+Field	Value
+Book Name	Rich Dad Poor Dad
+Author Name	Robert Kiyosaki
+Publisher	Plata Publishing
+Price	499
+Length	336
+Available Copies	10
+
+Click:
+
+Save
+Record 2
+Field	Value
+Book Name	Atomic Habits
+Author Name	James Clear
+Publisher	Avery
+Price	599
+Length	320
+Available Copies	8
+
+Click:
+
+Save
+
+READ Operation
+========================================================
+Step 12: Read/View Records
+Open Books tab.
+View saved records successfully.
+
+This confirms cloud data storage.
+
+UPDATE Operation
+========================================================
+Step 13: Update Record
+Open any Book record.
+Click:
+Edit
+Change any value (example: Available Copies = 12).
+Click:
+Save
+
+
+DELETE Operation
+========================================================
+Step 14: Delete Record
+Open any Book record.
+Click dropdown arrow.
+Select:
+Delete
+Confirm deletion.
+
+CRUD Operations completed successfully.
+========================================================
+Output
+
+The custom Lightning Application named Library Management App was created successfully using Salesforce Cloud Platform.
+
+Custom object Book and fields like:
+
+Author Name
+Publisher
+Price
+Length
+Available Copies
+
+were created successfully.
+
+CRUD operations:
+
+Create
+Read
+Update
+Delete
+
+were performed successfully.

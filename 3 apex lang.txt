@@ -1,0 +1,298 @@
+Practical Name: CRUD Operation in Salesforce Using Apex Language
+
+STEP-BY-STEP PROCEDURE
+========================================================
+Step 1: Open Trailhead Playground
+Login to Trailhead.
+Open your Trailhead Playground.
+Click on the Gear Icon.
+Click Setup.
+
+========================================================
+Step 2: Open Object Manager
+In Setup, click on Object Manager.
+Click Create.
+Select Custom Object.
+
+========================================================
+Step 3: Create Custom Object
+
+Fill the details:
+
+Label → Task
+Plural Label → Tasks
+Record Name → Task Name
+Data Type → Text
+
+Then:
+
+Check Launch New Custom Tab Wizard (if available).
+Click Save.
+
+========================================================
+Step 4: Create Status Field
+Open the created object Task.
+Go to Fields & Relationships.
+Click New.
+Select Picklist.
+Click Next.
+
+Fill details:
+
+Field Label → Status
+Values:
+Pending
+Completed
+Click Next.
+Click Next again. **BEFORE SAVE**
+After creating the field:
+
+Click Next
+Again click Next
+You will reach Step 4: Add to Page Layouts
+Make sure the checkbox beside:
+Task Layout
+
+is checked.
+
+========================================================
+5. Click Save
+
+DONE.
+Click Save.
+
+ DONE IN STEP 4 :Step 5: Add Status Field to Layout
+Ensure the field is added to page layout.
+Click Save if required.
+
+========================================================
+Step 6: Create Priority Field
+Go to Fields & Relationships.
+Click New.
+Select Picklist.
+Click Next.
+
+Fill details:
+
+Field Label → Priority
+Values:
+Low
+Medium
+High
+Click Next.
+Click Next again.
+Click Save.
+
+========================================================
+Step 7: Verify Fields
+
+Now the object should contain:
+
+Task Name
+Status
+Priority
+
+========================================================
+Step 8: Create Apex Class
+Open Developer Console
+Click Gear Icon.
+Click Developer Console.
+In Developer Console:
+Click File
+Click New
+Select Apex Class
+Enter Class Name:
+TaskApp
+Click OK.
+
+========================================================
+Step 9: Write Apex Code
+
+Replace all code with:
+
+public class TaskApp {
+
+    // CREATE
+    public static void createTask(String name) {
+
+        Task__c t = new Task__c();
+
+        t.Name = name;
+        t.Status__c = 'Pending';
+        t.Priority__c = 'Medium';
+
+        insert t;
+
+        System.debug('Task Created');
+    }
+
+    // READ
+    public static void getTasks() {
+
+        List<Task__c> tasks = [
+            SELECT Name, Status__c, Priority__c
+            FROM Task__c
+        ];
+
+        System.debug(tasks);
+    }
+
+    // UPDATE
+    public static void completeTask(String name) {
+
+        Task__c t = [
+            SELECT Id, Status__c
+            FROM Task__c
+            WHERE Name = :name
+            LIMIT 1
+        ];
+
+        t.Status__c = 'Completed';
+
+        update t;
+
+        System.debug('Task Completed');
+    }
+
+    // DELETE
+    public static void deleteTask(String name) {
+
+        Task__c t = [
+            SELECT Id
+            FROM Task__c
+            WHERE Name = :name
+            LIMIT 1
+        ];
+
+        delete t;
+
+        System.debug('Task Deleted');
+    }
+}
+Click File → Save.
+
+========================================================
+Step 10: Execute CREATE Operation
+In Developer Console:
+Click Debug
+Click Open Execute Anonymous Window
+Enter:
+TaskApp.createTask('Study Salesforce');
+Check:
+Open Log
+Execute
+Click Execute.
+
+Expected Output in Logs:
+
+Task Created
+
+========================================================
+Step 11: Execute READ Operation
+
+Open Execute Anonymous Window again.
+
+Enter:
+
+TaskApp.getTasks();
+
+Click Execute.
+
+Expected Output:
+
+(Shows list of task records)
+
+========================================================
+Step 12: Execute UPDATE Operation
+
+Open Execute Anonymous Window.
+
+Enter:
+
+TaskApp.completeTask('Study Salesforce');
+
+Click Execute.
+
+Expected Output:
+
+Task Completed
+
+========================================================
+Step 13: Execute DELETE Operation
+
+Open Execute Anonymous Window.
+
+Enter:
+
+TaskApp.deleteTask('Study Salesforce');
+
+Click Execute.
+
+Expected Output:
+
+Task Deleted
+
+========================================================
+Step 14: Verify Debug Logs
+Go to Logs section in Developer Console.
+Open latest log.
+Verify:
+Task Created
+Task Completed
+Task Deleted
+
+messages are shown successfully.
+
+
+========================================================
+Steps to View Created Task Record
+========================================================
+
+Method 1: Using App Launcher (Best Method)
+Click the App Launcher (9 dots icon on top-left).
+Search:
+Tasks
+Open the custom object:
+Tasks
+Go to the:
+Recently Viewed
+
+list.
+
+You should see:
+
+Study Salesforce
+
+Click it to open the record.
+
+========================================================
+If "Tasks" Is NOT Visible
+========================================================
+
+This happens commonly in Trailhead.
+
+Fix It
+Step 1: Create Tab for Object
+Go to:
+Setup → Tabs
+Under:
+Custom Object Tabs
+
+Click:
+
+New
+Select Object:
+Task
+Choose any tab style/icon.
+Click:
+Next → Next → Save
+Step 2: Open from App Launcher
+
+Now:
+
+Open App Launcher.
+Search:
+Tasks
+Open it.
+
+Now you can see all created task records.
